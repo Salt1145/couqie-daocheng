@@ -10,6 +10,8 @@
 - 许可证：GPL-2.0（见 `LICENSE`）。
 - 内核/运行环境：App 自带一个 32 位 ARM 的 `libldlinux.so` 加载器与 Qt/glibc 运行库，
   用来把固件跑起来并读取它写的帧缓冲。
+- 仓库内附带的字体只有文泉驿正黑（GPL2 与字体嵌入例外）和 DOS16 点阵字体；
+  方正综艺体、SimHei 等商业字体不随仓库分发，需由用户导入的更新包提供。
 - 声明与免责：`DISCLAIMER.md`；桥协议（WebSocket 8899）：`docs/websocket-bridge.md`；
   系统限制与运行条件：`docs/系统限制.md`。
 
