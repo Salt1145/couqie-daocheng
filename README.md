@@ -43,3 +43,12 @@ node build.js
 ## 许可
 
 本程序以 GNU General Public License version 2 开源，详见 `LICENSE`。
+
+## 鸣谢
+
+- App 图标与启动页使用的企鹅形象是 Linux 的吉祥物 **Tux**（原图由 **Larry Ewing** 用
+  [GIMP](https://www.gimp.org/) 创作）。Tux 可自由使用、修改（包括商业用途），
+  条件是有人问起时署名 Larry Ewing 与 GIMP 是作者。原图：
+  http://isc.tamu.edu/~lewing/linux/
+- 中文等宽点阵字体来自 `boot_font.ttf`（DOS16 Mixed v8）；文泉驿正黑（GPL2 +
+  字体嵌入例外）用于屏上字体回退。

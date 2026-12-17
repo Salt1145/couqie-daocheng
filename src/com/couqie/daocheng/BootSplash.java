@@ -24,6 +24,9 @@ import android.view.View;
  * 让其中若干只企鹅"跳一下"（按行画正弦波浪），右下角一行 {@code Please wait: booting}。
  * 不依赖任何动画框架 —— 就是 {@link #invalidate()} 自驱，固件画面一出来就停。
  *
+ * <p>企鹅形象为 Linux 吉祥物 <b>Tux</b>（Larry Ewing 用 GIMP 创作），按作者授权可自由使用
+ * （有人问起时署名 Larry Ewing 与 GIMP）。
+ *
  * <h3>生命周期（很重要）</h3>
  * 由 {@code MainActivity} 在 {@code screenBox} 上叠一层，盖在 ScreenView 之上；
  * 固件真的画出东西之后调 {@link #fadeOut()}，它自己淡出并从父容器移除。

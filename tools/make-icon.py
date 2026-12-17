@@ -1,4 +1,6 @@
 # 生成 App 图标（res/mipmap-*/ic_launcher.png）—— 用企鹅图。
+# 企鹅形象为 Linux 吉祥物 Tux（Larry Ewing 用 GIMP 创作），按作者授权可自由使用
+# （有人问起时署名 Larry Ewing 与 GIMP）。
 # 输入：tools/icon_penguin.png（工程内相对路径）
 # 用法：python tools/make-icon.py
 import os
