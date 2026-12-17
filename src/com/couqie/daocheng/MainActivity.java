@@ -37,7 +37,7 @@ import java.io.File;
 import java.nio.ByteBuffer;
 
 /**
- * 凑企鹅导程屏 · 独立 App
+ * 凑企鹅导乘屏 · 独立 App
  *
  * 打开就是屏：不依赖容器、不依赖浏览器、不开端口、不依赖电脑。
  *
@@ -195,7 +195,7 @@ public class MainActivity extends Activity {
     /** 上一次写进状态栏的"屏状态"文本（桥的状态要接在它后面，不能覆盖它）。 */
     private String lastScreenStatus = null;
 
-    /** 配置项（与 凑企鹅导程屏配置.txt 对齐）。 */
+    /** 配置项（与 凑企鹅导乘屏配置.txt 对齐）。 */
     // 补全 + 加对照表 + 支持自定义
     //
     //   原设计只能从少量预设中选择，而且覆盖不全（例如缺少 tjgj / jqbs）。
@@ -907,7 +907,7 @@ public class MainActivity extends Activity {
     // ==================================================================
     private void showMenu() {
         new AlertDialog.Builder(this)
-                .setTitle("凑企鹅导程屏")
+                .setTitle("凑企鹅导乘屏")
                 .setItems(new String[]{"设置", "重启固件", "看固件日志", "串口桥（连手机）", "关于", "退出"},
                         new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface d, int w) {
@@ -927,7 +927,7 @@ public class MainActivity extends Activity {
     private void showAbout() {
         new AlertDialog.Builder(this)
                 .setTitle("关于")
-                .setMessage("凑企鹅导程屏\n"
+                .setMessage("凑企鹅导乘屏\n"
                         + "兼容凯伦固件的安卓程序\n\n"
                         + "本程序以 GPL-2.0 协议开源。\n"
                         + "固件与素材不随 App 内置，由用户导入官方更新包提供。\n\n"
@@ -956,7 +956,7 @@ public class MainActivity extends Activity {
         StringBuilder b = new StringBuilder();
         LzSerialBridge br = LzSerialBridge.get();
         b.append("作用：让手机上的 nxbus App（瑞希报站模拟器）连过来，\n")
-         .append("      像驱动真 LED 屏那样驱动这块凑企鹅导程屏。\n\n");
+         .append("      像驱动真 LED 屏那样驱动这块凑企鹅导乘屏。\n\n");
         b.append("本机地址（手机要填这个）：\n")
          .append("  ").append(LzSerialBridge.localAddresses()).append('\n')
          .append("端口: ").append(BRIDGE_PORT).append("    路径: /ws\n\n");
@@ -1205,7 +1205,7 @@ public class MainActivity extends Activity {
         //
         //  为什么那些是没用的（用户判断，我照办）：
         //    · 公司/字体/旋转 —— 这套模拟器就一种用法，摆出来只会让人以为要调；
-        //    · 屏类型 —— 本 App 就是凑企鹅导程屏(540)，换了高度反而对不上素材；
+        //    · 屏类型 —— 本 App 就是凑企鹅导乘屏(540)，换了高度反而对不上素材；
         //    · 图片广告/视频 —— 那是给真机屏配的开关，模拟器里没有对应硬件行为。
         //  真正会改变画面的只有**屏位置**（qp 前屏 / cp 侧屏 / lp 路牌），
         //  固件按它挑完全不同的排版 —— 所以只留它。
@@ -1218,7 +1218,7 @@ public class MainActivity extends Activity {
         //
         //  所以设置 = 总开关 + 第一块屏(屏位置) + 第二块屏(屏位置) + 共用(公司/字体)
         //  撤掉的（固定用默认值，不再暴露）：
-        //    屏类型  → 固定 lz（540 高，本 App 就是凑企鹅导程屏，换高度反而对不上素材）
+        //    屏类型  → 固定 lz（540 高，本 App 就是凑企鹅导乘屏，换高度反而对不上素材）
         //    旋转    → 固定 180（真机屏倒装，这是对的朝向）
         //    图片广告/视频 → 真机屏的开关，模拟器里没有对应硬件行为
         //

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  凑企鹅导程屏 —— 兼容凯伦固件的安卓程序
+  凑企鹅导乘屏 —— 兼容凯伦固件的安卓程序
 
   ★ 关键：android:extractNativeLibs="true"
     targetSdk 33 的 App **不能** exec 私有目录里的文件（SELinux，真机实测 error=13）；
@@ -39,7 +39,7 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 
     <application
-        android:label="凑企鹅导程屏"
+        android:label="凑企鹅导乘屏"
         android:icon="@mipmap/ic_launcher"
         android:extractNativeLibs="true"
         android:allowBackup="false"
@@ -53,7 +53,7 @@
             android:resizeableActivity="false"
             android:screenOrientation="sensorLandscape"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|density|smallestScreenSize"
-            android:label="凑企鹅导程屏">
+            android:label="凑企鹅导乘屏">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

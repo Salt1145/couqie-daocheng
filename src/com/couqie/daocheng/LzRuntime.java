@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 凑企鹅导程屏的**运行时引擎** —— 把原来靠 shell 脚本 + 容器做的那套搬进 App。
+ * 凑企鹅导乘屏的**运行时引擎** —— 把原来靠 shell 脚本 + 容器做的那套搬进 App。
  *
  * 对应原来 `lz-start.sh` 的 7 步，这里做了 1/3/4/5/7（第 6 步"起桥"整个不要：
  * 原来是把帧缓冲编成 JPEG 经 WebSocket 推给浏览器，App 里**直接读帧缓冲画**）。
@@ -1925,7 +1925,7 @@ public class LzRuntime {
              + "原因（实测确认）：\n"
              + "  本机内核禁止映射到低地址\n"
              + "     实测 mmap(0x" + Long.toHexString(need) + ") → 被拒\n"
-             + "  而凑企鹅导程屏固件是 2012 年编的非 PIE 程序，段地址是写死的（0x8000）\n\n"
+             + "  而凑企鹅导乘屏固件是 2012 年编的非 PIE 程序，段地址是写死的（0x8000）\n\n"
              + "当前固件: " + fw + "（" + firmwareLabel(fw) + "）\n"
              + "能用的办法：\n"
              + "  · 换一台设备（多数安卓机的 mmap_min_addr 是 32768，0x10000 完全够）\n"

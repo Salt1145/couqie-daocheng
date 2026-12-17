@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * 串口桥 —— 让**手机上的 nxbus App（瑞希报站模拟器）** 能像驱动真 LED 屏那样驱动**凑企鹅导程屏固件**。
+ * 串口桥 —— 让**手机上的 nxbus App（瑞希报站模拟器）** 能像驱动真 LED 屏那样驱动**凑企鹅导乘屏固件**。
  *
  * <p>nxbus（瑞希报站模拟器）是手机端的报站 App：选线路、点报站，把串口帧发到屏上。
  * 本桥让它可以像连真 LED 屏那样连到本 App。
@@ -32,7 +32,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  *       平板（本 App）  ← 就是这里
  *            │  把帧写进固件的串口文件
  *            ▼
- *       凑企鹅导程屏固件（/dev/ttymxc1）
+ *       凑企鹅导乘屏固件（/dev/ttymxc1）
  *
  *   nxbus（瑞希报站模拟器）App 侧的发送逻辑是现成的（`ScreenSender.send()` → `UsbBridgeService.usbWrite()`），
  *   它以为自己在连一个真 LED 屏。所以**手机端一行都不用改** —— 只要平板这边

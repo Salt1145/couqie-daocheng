@@ -52,7 +52,7 @@ final class WelcomeView extends LinearLayout {
         addView(icon, ip);
 
         TextView title = new TextView(c);
-        title.setText("凑企鹅导程屏");
+        title.setText("凑企鹅导乘屏");
         title.setTextColor(Color.WHITE);
         title.setTextSize(26f);
         title.setTypeface(Typeface.DEFAULT_BOLD);
