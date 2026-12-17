@@ -14,6 +14,8 @@
   方正综艺体、SimHei 等商业字体不随仓库分发，需由用户导入的更新包提供。
 - 声明与免责：`DISCLAIMER.md`；桥协议（WebSocket 8899）：`docs/websocket-bridge.md`；
   系统限制与运行条件：`docs/系统限制.md`。
+- 文中的 **nxbus** 指手机端的报站 App「**瑞希报站模拟器**」（nxbus）。串口桥（WebSocket 8899）
+  就是给它连的。
 
 ## 怎么用
 

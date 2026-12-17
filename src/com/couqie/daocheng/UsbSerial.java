@@ -28,7 +28,7 @@ import java.util.List;
  *
  * <h3>协议代码的来源</h3>
  * 各芯片的初始化序列（控制传输的 bmRequestType/bRequest/wValue/wIndex）是照
- * nxbus-android 里 {@code com.nxbussim.usbserial.UsbBridgeService} 的实现搬过来的 ——
+ * nxbus（瑞希报站模拟器）的 Android 端里 {@code com.nxbussim.usbserial.UsbBridgeService} 的实现搬过来的 ——
  * 那份是在真机上撞过坑的：
  * <ul>
  *   <li>CH340 混着一个 Interrupt 端点，只按方向挑会抓错端点、数据掉黑洞 ⇒ 必须限定 Bulk</li>
@@ -343,7 +343,7 @@ public class UsbSerial {
     }
 
     // ==================================================================
-    //  芯片初始化（协议序列照搬 nxbus-android 的真机验证版）
+    //  芯片初始化（协议序列照搬 nxbus（瑞希报站模拟器）Android 端的真机验证版）
     // ==================================================================
     private void initChip() {
         if (conn == null) return;

@@ -3,6 +3,8 @@
 > 只描述「客户端 ↔ 凑企鹅导程屏 App」之间的**桥**这一层（TCP 8899 + WebSocket）。
 > 不涉及、也不定义任何串口/报站业务协议（巴士通、A5 5A 之类）：那部分是固件自己的事，
 > 桥只负责把字节原样搬运。
+>
+> 注：文档里的 **nxbus** 指手机端的报站 App「**瑞希报站模拟器**」（nxbus）。
 
 ## 1. 拓扑
 
@@ -50,7 +52,7 @@ Sec-WebSocket-Accept: <base64(SHA1(key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11")
 
 | 字段 | 含义 |
 |---|---|
-| `app` | 固定 `nxbus-usbserial`（与 nxbus Android 端 UsbBridgeService 对齐） |
+| `app` | 固定 `nxbus-usbserial`（与 nxbus Android 端 UsbBridgeService 对齐；nxbus 即**瑞希报站模拟器**） |
 | `usb` | 固定 `true` |
 | `clients` | 当前在线客户端数 |
 | `toFirmware` | 累计写入固件的字节数 |

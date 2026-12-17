@@ -19,11 +19,14 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * 串口桥 —— 让**手机上的 nxbus App** 能像驱动真 LED 屏那样驱动**凑企鹅导程屏固件**。
+ * 串口桥 —— 让**手机上的 nxbus App（瑞希报站模拟器）** 能像驱动真 LED 屏那样驱动**凑企鹅导程屏固件**。
+ *
+ * <p>nxbus（瑞希报站模拟器）是手机端的报站 App：选线路、点报站，把串口帧发到屏上。
+ * 本桥让它可以像连真 LED 屏那样连到本 App。
  *
  * 【为什么是这么个东西】（定）
  *   目标拓扑（约定的）：
- *       手机（nxbus App，选线路、点报站）
+ *       手机（nxbus App＝瑞希报站模拟器，选线路、点报站）
  *            │  WebSocket 二进制帧
  *            ▼
  *       平板（本 App）  ← 就是这里
@@ -31,11 +34,11 @@ import java.util.concurrent.CopyOnWriteArrayList;
  *            ▼
  *       凑企鹅导程屏固件（/dev/ttymxc1）
  *
- *   nxbus App 侧的发送逻辑是现成的（`ScreenSender.send()` → `UsbBridgeService.usbWrite()`），
+ *   nxbus（瑞希报站模拟器）App 侧的发送逻辑是现成的（`ScreenSender.send()` → `UsbBridgeService.usbWrite()`），
  *   它以为自己在连一个真 LED 屏。所以**手机端一行都不用改** —— 只要平板这边
  *   提供一个"和 UsbBridgeService 协议一致"的服务，并且把收到的帧送进固件即可。
  *
- * 【协议约定】（照抄 nxbus-android 的 UsbBridgeService，保证手机端能直接连）
+ * 【协议约定】（照抄 nxbus（瑞希报站模拟器）Android 端的 UsbBridgeService，保证手机端能直接连）
  *   · 连上后先发一条文本  {"type":"hello","app":"nxbus-usbserial","usb":true,...}
  *   · 客户端发【二进制帧】= 原始串口字节 → 原样写进固件串口 → 回 {"type":"ack","bytes":N}
  *   · 固件回读的字节 → 以二进制帧广播给所有客户端
@@ -623,7 +626,7 @@ public class LzSerialBridge {
             // ---- 纯 HTTP 探活（方便 curl 排查） ----
             if (!isWebSocketRequest(head)) {
                 String path = first.split(" ").length > 1 ? first.split(" ")[1] : "/";
-                // `/health` 端点（加）—— 手机端 nxbus App 的
+                // `/health` 端点（加）—— 手机端 nxbus（瑞希报站模拟器）App 的
                 //   「检测桥连接」就是 GET 这个地址（对应网页 `_bridgeHealth()`，
                 //   `js/index.js:2591`）。没有它，那边永远显示「未连接」。
                 //

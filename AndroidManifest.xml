@@ -17,7 +17,7 @@
     <uses-sdk android:minSdkVersion="14" android:targetSdkVersion="33" />
 
     <!--
-      串口桥需要监听 8899（让手机上的 nxbus App 连过来）。
+      串口桥需要监听 8899（让手机上的 nxbus App（瑞希报站模拟器）连过来）。
       监听本地端口必须声明 INTERNET；ACCESS_NETWORK_STATE 用来在界面上报本机 IP。
     -->
     <uses-permission android:name="android.permission.INTERNET" />

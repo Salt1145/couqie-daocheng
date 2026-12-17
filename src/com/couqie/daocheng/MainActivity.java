@@ -189,7 +189,7 @@ public class MainActivity extends Activity {
         return (int) (v * getResources().getDisplayMetrics().density + 0.5f);
     }
 
-    /** 串口桥端口 —— 与 nxbus App 的 UsbBridgeService 默认端口一致（8899）。 */
+    /** 串口桥端口 —— 与 nxbus（瑞希报站模拟器）App 的 UsbBridgeService 默认端口一致（8899）。 */
     private static final int BRIDGE_PORT = 8899;
 
     /** 上一次写进状态栏的"屏状态"文本（桥的状态要接在它后面，不能覆盖它）。 */
@@ -947,7 +947,7 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * 串口桥面板 —— 让手机上的 nxbus App 连过来驱动这块屏。
+     * 串口桥面板 —— 让手机上的 nxbus App（瑞希报站模拟器）连过来驱动这块屏。
      *
      * 这个面板要做的事：把"手机该填什么地址"直接写在脸上（用户不用去翻设置找 IP），
      * 并且实时显示有没有客户端连上、收了多少字节。
@@ -955,7 +955,7 @@ public class MainActivity extends Activity {
     private void showBridge() {
         StringBuilder b = new StringBuilder();
         LzSerialBridge br = LzSerialBridge.get();
-        b.append("作用：让手机上的 nxbus App 连过来，\n")
+        b.append("作用：让手机上的 nxbus App（瑞希报站模拟器）连过来，\n")
          .append("      像驱动真 LED 屏那样驱动这块凑企鹅导程屏。\n\n");
         b.append("本机地址（手机要填这个）：\n")
          .append("  ").append(LzSerialBridge.localAddresses()).append('\n')
