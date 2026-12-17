@@ -1467,9 +1467,12 @@ public class LzRuntime {
         File fz = new File(fonts, "FZZYJW.TTF");       // Qt 的用户字体槽
         File fzBak = new File(fonts, "FZZYJW.TTF.fangzheng.bak");
         File fzDis = new File(fonts, "FZZYJW.TTF.disabled");
-        File ttc = new File(fonts, "wqy-zenhei.ttc");  // 回退字体
+        File ttc = new File(fonts, "wqy-zenhei.ttc");  // 回退字体（GPL，随仓库分发）
         File ziku = new File(homeDir(), "ZIKU.ttf");   // 备用位（固件读它）
-        File zikuSrc = new File(qtDir(), "fonts_src/ZIKU_fangzheng.ttf");  // 备用位的字体源
+        // 方正字体（商业字体，不随仓库分发）与自定义字体的来源：导入的更新包
+        File fwSystem = new File(new File(new File(root, "fw"), fw), "system");
+        File fzSrc = new File(fwSystem, "FZZYJW.TTF");
+        File zikuSrc = new File(fonts, "ZIKU_fangzheng.ttf");
 
         try {
             // ---- ① 清掉挡路的杂字体（照抄 _clean_stray_fonts）----
@@ -1483,7 +1486,7 @@ public class LzRuntime {
                 }
             }
 
-            String m = (mode == null || mode.isEmpty()) ? "fangzheng" : mode.toLowerCase();
+            String m = (mode == null || mode.isEmpty()) ? "wqy" : mode.toLowerCase();
 
             // ---- ② 按模式摆字体 ----
             if (m.equals("wqy") || m.equals("wqy-zenhei") || m.equals("zenhei")) {
@@ -1505,18 +1508,22 @@ public class LzRuntime {
                 Log.i(TAG, "字体 = 自定义 " + FONT_CUSTOM.getName() + "（已装成 FZZYJW.TTF + ZIKU.ttf）");
 
             } else {
-                // 方正综艺体（默认）：不管当前是被藏了还是被覆盖了，都从备份/源还原
-                if (fzBak.exists()) {
+                // 方正综艺体：字体不再内置，来自导入的更新包（<fw>/system/FZZYJW.TTF）
+                if (fzSrc.isFile()) {
+                    copyTo(fzSrc, fz);
+                    if (zikuSrc.isFile()) copyTo(zikuSrc, ziku);
+                    Log.i(TAG, "字体 = 方正综艺体（来自导入包 " + fzSrc + "）");
+                } else if (fzBak.exists()) {
                     copyTo(fzBak, fz);
+                    Log.i(TAG, "字体 = 方正综艺体（来自备份）");
                 } else if (fzDis.exists()) {
                     if (fz.exists()) fz.delete();
                     if (!fzDis.renameTo(fz)) Log.w(TAG, "还原 FZZYJW.TTF 失败");
-                } else if (!fz.exists()) {
-                    Log.w(TAG, "找不到方正综艺体也没有备份，没法还原");
+                } else {
+                    // 没有方正字体（没导入 / 更新包里也没有）→ 回退文泉驿
+                    Log.w(TAG, "没有方正字体（未导入或更新包不含 FZZYJW.TTF），回退文泉驿");
+                    if (ttc.exists()) copyTo(ttc, ziku);
                 }
-                // 备用位还原成方正
-                if (zikuSrc.exists()) copyTo(zikuSrc, ziku);
-                Log.i(TAG, "字体 = 方正综艺体（FZZYJW.TTF 已还原，ZIKU.ttf 也同步）");
             }
 
             Log.i(TAG, "字体现状: FZZYJW.TTF=" + fz.exists() + "(" + (fz.exists() ? fz.length() : 0) + "B)"

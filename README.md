@@ -5,7 +5,7 @@
 这是一个安卓 App：在安卓设备上运行凯伦屏（导程屏）的 ARM Linux 固件，
 把画面显示出来、并通过串口向固件发送报站数据。
 
-- 不内置固件，也不内置素材：请自行导入官方更新包（如 `liuzhou.rar` / `liuzhou崇明(2).rar` 里的 `liuzhou/system/pic-liuzhou388` 等），
+- 不内置固件，也不内置素材（含方正综艺体等商业字体）：请自行导入官方更新包（如 `liuzhou.rar` / `liuzhou崇明(2).rar` 里的 `liuzhou/system/pic-liuzhou388` 等），
   由 App 解到自己的私有目录后运行；画面底图、字体、配置同样来自该更新包。
 - 许可证：GPL-2.0（见 `LICENSE`）。
 - 内核/运行环境：App 自带一个 32 位 ARM 的 `libldlinux.so` 加载器与 Qt/glibc 运行库，

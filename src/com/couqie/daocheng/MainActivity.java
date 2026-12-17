@@ -275,7 +275,7 @@ public class MainActivity extends Activity {
      * 字体选项。值与 lzscreensim/bin/lcdsim.py 的 LCD_FONT_MODE 对齐：
      *   fangzheng 方正综艺体（默认） / wqy 文泉驿正黑 / custom 备用字体
      */
-    static final String[] FONT_LABELS = {"方正综艺体", "文泉驿正黑", "备用字体"};
+    static final String[] FONT_LABELS = {"方正综艺体（需更新包自带）", "文泉驿正黑", "备用字体"};
     static final String[] FONT_VALUES = {"fangzheng", "wqy", "custom"};
 
     @Override
@@ -752,7 +752,9 @@ public class MainActivity extends Activity {
             if (dual) rt.writeConfig(1, corp, p2, t2, i2, v2);
             // 字体：照 lcdsim.py 的做法切换（拷文件，不改名）
             if ("custom".equals(font)) {
-                LzRuntime.FONT_CUSTOM = new File(rt.qtDir(), "fonts_src/custom_stray9792.ttf");
+                // 自定义字体不再内置；从导入更新包取（没有就用 null，回退文泉驿）
+                File c = new File(rt.root(), "fw/" + fwName + "/system/custom.ttf");
+                LzRuntime.FONT_CUSTOM = c.isFile() ? c : null;
             } else {
                 LzRuntime.FONT_CUSTOM = null;
             }
@@ -1469,7 +1471,7 @@ public class MainActivity extends Activity {
                 LzRuntime.welcomeLabels()[Math.max(0, idxOf(new String[]{"icon", "photo"},
                         sp.getString("welcomeImg", LzRuntime.DEFAULT_WELCOME)))]);
         final Spinner sFont = addSpinner(ll, "  字体", FONT_LABELS,
-                FONT_LABELS[Math.max(0, idxOf(FONT_VALUES, sp.getString("font", "fangzheng")))]);
+                FONT_LABELS[Math.max(0, idxOf(FONT_VALUES, sp.getString("font", "wqy")))]);
 
         // 14 项设置 + 几个开关，在小屏上会超出弹窗高度 → 套一层滚动
         ScrollView sv = new ScrollView(this);
