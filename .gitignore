@@ -1,0 +1,19 @@
+# 构建产物
+build/
+dist/
+*.apk
+
+# 依赖与工具缓存
+__pycache__/
+*.pyc
+node_modules/
+
+# 签名密钥
+*.keystore
+*.jks
+debug.keystore
+
+# 临时文件
+*.log
+.DS_Store
+Thumbs.db

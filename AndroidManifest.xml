@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  凑企鹅导程屏 —— 兼容凯伦固件的安卓程序
+
+  ★ 关键：android:extractNativeLibs="true"
+    targetSdk 33 的 App **不能** exec 私有目录里的文件（SELinux，真机实测 error=13）；
+    唯一能 exec 的是 nativeLibraryDir（APK 的 lib/）—— 但那要求系统把 lib/ 里的东西
+    **真的解出来落到文件系统**上。extractNativeLibs 默认在新 targetSdk 下是 false
+    （直接 mmap APK 里的，磁盘上没有独立文件）→ 那样就没法 exec 了。
+    所以这里必须显式写 true。（变体 B 的验证包就是这么装的，真机验证可行。）
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.couqie.daocheng"
+    android:versionCode="2"
+    android:versionName="2.0.0">
+
+    <uses-sdk android:minSdkVersion="14" android:targetSdkVersion="33" />
+
+    <!--
+      串口桥需要监听 8899（让手机上的 nxbus App 连过来）。
+      监听本地端口必须声明 INTERNET；ACCESS_NETWORK_STATE 用来在界面上报本机 IP。
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!--
+      ★ 2026-12-07：USB 转串口（CH340 / CP210x / FTDI / PL2303 / CDC-ACM）。
+
+      required="false"：没有 OTG 的设备（老电视盒子）照样能装、能跑固件那套，
+      只是设置里的「USB 串口」连不上而已。写成 true 会让这些设备直接装不上。
+    -->
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+
+    <!--
+      导入官方更新包需要读取用户选择的文件（Android 4.4+ 会走 ACTION_OPEN_DOCUMENT）。
+      FileProvider 不在早期 API 上使用，这里只声明读取权限。
+    -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <application
+        android:label="凑企鹅导程屏"
+        android:icon="@mipmap/ic_launcher"
+        android:extractNativeLibs="true"
+        android:allowBackup="false"
+        android:debuggable="true"
+        android:hardwareAccelerated="true"
+        android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <activity
+            android:name="com.couqie.daocheng.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:resizeableActivity="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|density|smallestScreenSize"
+            android:label="凑企鹅导程屏">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
